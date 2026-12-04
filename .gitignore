@@ -28,3 +28,6 @@ nul
 
 # Local config (sensitive)
 config.json
+
+# Host benchmark build output
+bench/build/
