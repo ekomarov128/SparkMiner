@@ -2,6 +2,8 @@
 
 **High-performance Bitcoin solo miner for ESP32, ESP32-S3 & ESP32-C3**
 
+<a href="https://app.codspeed.io/ekomarov128/SparkMiner?utm_source=badge"><img src="https://img.shields.io/endpoint?url=https://codspeed.io/badge.json" alt="CodSpeed"/></a>
+
 <img src="images/1767589853452.jpg" alt="SparkMiner Display" width="575">
 
 SparkMiner is optimized firmware for ESP32-based boards with displays, delivering **~1+ MH/s** (pool-reported) using hardware-accelerated SHA-256 and pipelined assembly mining. Supports both ESP32 "Cheap Yellow Display" (CYD) boards and ESP32-S3 variants.
@@ -75,6 +77,18 @@ python devtool.py monitor
 # All-in-one: build, flash, and monitor
 python devtool.py all -b cyd-2usb
 ```
+
+### Benchmarks
+
+The software SHA-256 mining code (`src/mining/miner_sha256.cpp`, used by the Core 0 mining task) has CPU benchmarks in `bench/`. They build for your computer, not the ESP32, so the hardware and assembly SHA paths are not measured. They need CMake and a C++17 compiler:
+
+```bash
+cmake -S bench -B bench/build -DCODSPEED_MODE=simulation
+cmake --build bench/build -j
+./bench/build/sparkminer_bench
+```
+
+[CodSpeed](https://codspeed.io) runs them on every pull request (`.github/workflows/codspeed.yml`) and reports performance changes. To measure locally with the [CodSpeed CLI](https://codspeed.io/docs/cli), run `codspeed run -m simulation -- ./bench/build/sparkminer_bench`.
 
 ---
 
